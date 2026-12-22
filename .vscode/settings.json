@@ -1,0 +1,13 @@
+{
+  "java.jdt.ls.java.home": "/nix/store/whpj18x5zhwxrb54pp4112irbazwjczw-openjdk-25.0.4.1+1/lib/openjdk",
+  "java.import.gradle.enabled": true,
+  "java.import.gradle.wrapper.enabled": false,
+  "java.project.sourcePaths": [
+    "robot/src/main/java"
+  ],
+  "java.import.exclusions": [
+    "**/build/**",
+    "**/.gradle/**",
+    "**/.venv/**"
+  ]
+}

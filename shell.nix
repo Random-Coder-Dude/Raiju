@@ -1,25 +1,7 @@
 { pkgs ? import <nixpkgs> {} }:
 
-(pkgs.buildFHSEnv {
-  name = "raiju-fhs-env";
-
-  targetPkgs = pkgs: with pkgs; [
-    zsh
-
-    # Robot / WPILib build tools
-    jdk21
-    gradle
-
-    # Raijū Driver Station daemon & audio/HID libraries
-    python3
-    python3Packages.numpy
-    python3Packages.sounddevice
-    python3Packages.hidapi
-    python3Packages.pip
-    portaudio
-    hidapi
-
-    # OpenGL, GLX, XWayland & C++ runtime libs for WPILib Sim
+let
+  runtimeLibs = with pkgs; [
     stdenv.cc.cc.lib
     zlib
     libGL
@@ -27,6 +9,8 @@
     mesa
     glfw
     udev
+    portaudio
+    hidapi
     libx11
     libxext
     libxrandr
@@ -36,10 +20,38 @@
     libxxf86vm
   ];
 
-  profile = ''
-    export WAYLAND_DISPLAY=""
-    export LD_LIBRARY_PATH="/run/opengl-driver/lib:/usr/lib:/usr/lib64:$LD_LIBRARY_PATH"
-  '';
+  fhsRunner = pkgs.buildFHSEnv {
+    name = "raiju-sim";
+    targetPkgs = _: with pkgs; [
+      jdk21
+      gradle
+      python3
+      python3Packages.numpy
+      python3Packages.sounddevice
+      python3Packages.hidapi
+    ] ++ runtimeLibs;
 
-  runScript = "zsh";
-}).env
+    profile = ''
+      export WAYLAND_DISPLAY=""
+      export JAVA_HOME="${pkgs.jdk21.home}"
+      export LD_LIBRARY_PATH="/run/opengl-driver/lib:/usr/lib:/usr/lib64:$LD_LIBRARY_PATH"
+    '';
+  };
+in
+pkgs.mkShell {
+  buildInputs = with pkgs; [
+    jdk21
+    jdk25
+    gradle
+    fhsRunner
+    python3
+    python3Packages.numpy
+    python3Packages.sounddevice
+    python3Packages.hidapi
+    python3Packages.pip
+  ] ++ runtimeLibs;
+
+  JAVA_HOME = "${pkgs.jdk21.home}";
+  JDTLS_JAVA_HOME = "${pkgs.jdk25.home}";
+  LD_LIBRARY_PATH = "/run/opengl-driver/lib:${pkgs.lib.makeLibraryPath runtimeLibs}";
+}

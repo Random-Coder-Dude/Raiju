@@ -197,3 +197,4 @@ __pycache__/
 dist/
 build/
 python/haptics/*.wav
+.direnv
