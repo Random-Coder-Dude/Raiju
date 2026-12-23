@@ -1,0 +1,12 @@
+{
+  "team": 1403,
+  "ntPrefix": "/SmartDashboard/DriverController",
+  "hapticsDir": "./haptics",
+  "haptics": {
+    "shoot": "shoot.wav",
+    "intake": "intake.wav",
+    "lockon": "lockon.wav",
+    "brownout": "brownout.wav",
+    "bump": "bump.wav"
+  }
+}

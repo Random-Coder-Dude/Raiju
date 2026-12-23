@@ -29,6 +29,7 @@ let
       python3Packages.numpy
       python3Packages.sounddevice
       python3Packages.hidapi
+      python3Packages.tkinter
     ] ++ runtimeLibs;
 
     profile = ''
@@ -48,6 +49,7 @@ pkgs.mkShell {
     python3Packages.numpy
     python3Packages.sounddevice
     python3Packages.hidapi
+    python3Packages.tkinter
     python3Packages.pip
   ] ++ runtimeLibs;
 
